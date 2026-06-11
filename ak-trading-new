@@ -1,0 +1,53 @@
+import streamlit as st
+
+st.set_page_config(
+page_title="AK Trading",
+page_icon="📈"
+)
+
+st.title("🚀 AK TRADING")
+
+st.subheader("Simple Trading Calculator")
+
+high = st.number_input(
+"High Price",
+value=0.0
+)
+
+low = st.number_input(
+"Low Price",
+value=0.0
+)
+
+if high > 0 and low > 0:
+
+```
+velocity = high - low
+
+bullish = high + velocity
+
+bearish = low - velocity
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric(
+    "Velocity",
+    f"{velocity:.2f}"
+)
+
+col2.metric(
+    "Bullish Target",
+    f"{bullish:.2f}"
+)
+
+col3.metric(
+    "Bearish Target",
+    f"{bearish:.2f}"
+)
+```
+
+else:
+
+```
+st.info("Enter Values")
+```
